@@ -106,7 +106,9 @@ function generateSeats(students, settings) {
     return seats2D;
 }
 
-window.onload = function () {
+// 初期化は DOMContentLoaded で行う（window load だと Credits の外部 iframe 等が
+// 読み込みを終えるまで Apply ボタンが有効にならないため）
+function initApp() {
     showSection('Readme');
 
     document.getElementById('applyBtn').addEventListener('click', () => {
@@ -191,7 +193,13 @@ window.onload = function () {
 
         reader.readAsText(file);
     });
-};
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
 
 function displaySeats(seats) {
     currentSeats2D = seats;
