@@ -6,6 +6,8 @@ function storageClear() {
     document.getElementById("deleteLeft").value = "";
     document.getElementById("eyesight").value = "";
     document.getElementById("girlsSeats").value = "";
+    document.getElementById("studentCount").value = "";
+    document.getElementById("girlNumbers").value = "";
 }
 
 function saveLocalstorage() {
@@ -15,4 +17,6 @@ function saveLocalstorage() {
     document.getElementById("deleteLeft").value = localStorage.getItem("deleteLeft");
     document.getElementById("eyesight").value = localStorage.getItem("eyesightText");
     document.getElementById("girlsSeats").value = localStorage.getItem("girlSeatsText");
+    document.getElementById("studentCount").value = localStorage.getItem("studentCount");
+    document.getElementById("girlNumbers").value = localStorage.getItem("girlNumbersText");
 }

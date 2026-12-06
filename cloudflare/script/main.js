@@ -124,12 +124,54 @@ window.onload = function () {
         const girlSeatsText = document.getElementById('girlsSeats').value.trim();
         localStorage.setItem("girlSeatsText", girlSeatsText);
         const girlSeatIndexes = girlSeatsText ? girlSeatsText.split(',').map(x => parseInt(x.trim())) : [];
+        const studentCount = parseInt(document.getElementById('studentCount').value) || 0;
+        localStorage.setItem("studentCount", studentCount);
+        const girlNumbersText = document.getElementById('girlNumbers').value.trim();
+        localStorage.setItem("girlNumbersText", girlNumbersText);
+        const girlNumberSet = new Set(
+            girlNumbersText ? girlNumbersText.split(',').map(x => parseInt(x.trim())).filter(x => !Number.isNaN(x)) : []
+        );
+
+        const settings = { vertical, horizontal, deleteLeft, deleteRight, eyesightList, girlSeatIndexes };
+
+        const runWithStudents = (students) => {
+            try {
+                const seats2D = generateSeats(students, settings);
+
+                displaySeats(seats2D);
+                showSection('Main');
+                setTimeout(() => animateSeats(), 100);
+
+            } catch (err) {
+                alert(err.message);
+                console.error(err);
+            }
+        };
 
         const fileInput = document.getElementById('userJson');
         const file = fileInput.files[0];
 
-        if (!vertical || !horizontal || !file) {
-            alert("縦横の席数とJSONファイルを指定してください。");
+        if (!vertical || !horizontal) {
+            alert("縦横の席数を指定してください。");
+            return;
+        }
+
+        if (!file && !studentCount) {
+            alert("JSONファイルか人数のどちらかを指定してください。");
+            return;
+        }
+
+        if (!file) {
+            // JSONがない場合は出席番号だけの名簿を自動生成する
+            const students = [];
+            for (let n = 1; n <= studentCount; n++) {
+                students.push({
+                    name: "",
+                    number: n,
+                    gender: girlNumberSet.has(n) ? 'female' : 'male'
+                });
+            }
+            runWithStudents(students);
             return;
         }
 
@@ -144,19 +186,7 @@ window.onload = function () {
                 return;
             }
 
-            try {
-                const seats2D = generateSeats(students, {
-                    vertical, horizontal, deleteLeft, deleteRight, eyesightList, girlSeatIndexes
-                });
-
-                displaySeats(seats2D);
-                showSection('Main');
-                setTimeout(() => animateSeats(), 100);
-
-            } catch (err) {
-                alert(err.message);
-                console.error(err);
-            }
+            runWithStudents(students);
         };
 
         reader.readAsText(file);
@@ -175,7 +205,8 @@ function displaySeats(seats) {
                 let bgColor = "#ffffff";
                 if (seat.gender === "male") bgColor = "#d0e6ff";
                 else if (seat.gender === "female") bgColor = "#ffe0f0";
-                output += `<td class="seat" style="background: ${bgColor};">${seat.name} (${seat.number})</td>`;
+                const label = seat.name ? `${seat.name} (${seat.number})` : `${seat.number}`;
+                output += `<td class="seat" style="background: ${bgColor};">${label}</td>`;
             }
         }
         output += "</tr>";
