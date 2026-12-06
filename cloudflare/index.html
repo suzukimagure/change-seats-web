@@ -8,11 +8,71 @@
         <link href="style/section-main.css" rel="stylesheet">
         <link href="style/section-settings.css" rel="stylesheet">
         <link href="style/style.css" rel="stylesheet">
+        <style>
+            #generatorSection { max-width: 720px; margin: 0 auto; padding: 16px; }
+            #generatorSection label { display: inline-block; min-width: 220px; margin: 6px 0; }
+            #generatorSection input[type="number"] { width: 72px; }
+            #generatorSection input[type="text"] { width: 240px; }
+            #generatorSection button { margin: 8px 4px 8px 0; padding: 6px 14px; cursor: pointer; }
+            #board { text-align: center; font-weight: bold; border: 1px solid #888; padding: 6px; margin: 16px auto 8px; max-width: 480px; }
+            #shareUrl { width: 100%; margin-top: 8px; }
+            .credit { color: #666; font-size: 0.85em; margin-top: 24px; }
+        </style>
     </head>
     <body>
-        <div id="seatDisplay">
-            <p></p>
-        </div>
+        <section id="viewerSection">
+            <div id="seatDisplay">
+                <p></p>
+            </div>
+        </section>
+
+        <section id="generatorSection" hidden>
+            <h1>change-seats 席替え</h1>
+            <p>視力・性別を考慮した席替えをブラウザだけで行えます。名簿は端末の外に送信されません。</p>
+
+            <div>
+                <label for="vertical">縦の席数:</label>
+                <input type="number" id="vertical" name="vertical" min="1" max="8">
+                <br>
+                <label for="horizontal">横の席数:</label>
+                <input type="number" id="horizontal" name="horizontal" min="1" max="8">
+                <br>
+                <label for="deleteRight">右から削除する席数(任意・最終行のみ):</label>
+                <input type="number" id="deleteRight" name="deleteRight" min="0" max="8">
+                <br>
+                <label for="deleteLeft">左から削除する席数(任意・最終行のみ):</label>
+                <input type="number" id="deleteLeft" name="deleteLeft" min="0" max="8">
+                <br>
+                <label for="eyesight">前の席(任意・出席番号をカンマ区切り):</label>
+                <input type="text" id="eyesight" name="eyesight" placeholder="例: 3,7,12">
+                <br>
+                <label for="girlsSeats">女子席リスト(任意・席番号をカンマ区切り): </label>
+                <input type="text" id="girlsSeats" name="girlsSeats" placeholder="例: 0,1,6,7">
+                <br>
+                <label for="userJson">JSONファイルを選択:</label>
+                <input type="file" id="userJson" name="userJson" accept="application/json">
+                <button id="sampleBtn" type="button">サンプル名簿で試す</button>
+                <span id="studentCount"></span>
+                <br>
+                <button id="applyBtn" type="button">席替えを実行</button>
+                <button id="storageClear" type="button">保存した設定をクリア</button>
+            </div>
+
+            <div id="board">黒板</div>
+            <div id="genSeatDisplay"></div>
+
+            <div id="resultActions" hidden>
+                <button id="reshuffleBtn" type="button">もう一度シャッフル</button>
+                <button id="exportBtn" type="button">CSV出力</button>
+                <br>
+                <input type="text" id="shareUrl" readonly>
+                <button id="copyShareBtn" type="button">共有リンクをコピー</button>
+            </div>
+
+            <p class="credit">Based on <a href="https://github.com/kado-kado/change-seats">change-seats</a> by kado (MIT License). Fork: <a href="https://github.com/suzukimagure/change-seats-web">suzukimagure/change-seats-web</a></p>
+        </section>
+
         <script src="script/viewer.js"></script>
+        <script src="script/generator.js"></script>
     </body>
 </html>
