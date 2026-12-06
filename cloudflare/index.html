@@ -70,9 +70,17 @@
                 <input type="text" id="girlsSeats" name="girlsSeats" />
                 <button class="hint" onclick="alertHint('girlsSeats')">hint</button>
                 <br>
-                <label for="userJson">JSONファイルを選択:</label>
+                <label for="userJson">JSONファイルを選択(任意):</label>
                 <input type="file" id="userJson" name="userJson" accept="application/json" />
                 <button class="hint" onclick="alertHint('userJson')">hint</button>
+                <br>
+                <label for="studentCount">人数(JSONがない場合):</label>
+                <input type="number" id="studentCount" name="studentCount" min="1" max="64" />
+                <button class="hint" onclick="alertHint('studentCount')">hint</button>
+                <br>
+                <label for="girlNumbers">女子の出席番号(任意):</label>
+                <input type="text" id="girlNumbers" name="girlNumbers" />
+                <button class="hint" onclick="alertHint('girlNumbers')">hint</button>
                 <br>
                 <button id="applyBtn">Apply</button>
                 <br>
